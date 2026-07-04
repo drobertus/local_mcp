@@ -1,0 +1,34 @@
+{
+  "name": "local-mcp",
+  "version": "1.0.0",
+  "description": "Local MCP endpoints for development and testing.",
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.ts",
+    "build-docker": "docker build -t local-mcp:latest .",
+    "deploy-docker": "docker run -d --name local-mcp -p 3000:3000 local-mcp:latest",
+    "run-local": "node src/index.js",
+    "test": "vitest"
+  },
+  "keywords": [
+    "mcp",
+    "local",
+    "dev",
+    "test"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "supertest": "^6.3.1",
+    "vitest": "^4.1.9"
+  },
+  "engines": {
+    "node": "24.18.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  }
+}
